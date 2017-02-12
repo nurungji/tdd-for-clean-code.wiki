@@ -9,7 +9,7 @@ Django는 여러분의 코드를 앱 형태로 구조화하도록 도와줍니�
 2)
 ```shell
 $python manage.py startapp lists
- 
+``` 
 suprelists         < 여기서 실행합니다.
        ㄴdb.sqlite3
        ㄴfunctional_tests.py
@@ -50,7 +50,7 @@ list/test.py
 ```python
 from django.test import TestCase
 # Create your tests here.
-
+```
 - Django는 특수한 TestCase 버전을 사용
 - unittest.TestCase의 확장 버전
 
@@ -63,11 +63,11 @@ class SmokeTest(TestCase):
     
     def test_bad_maths(self):
         self.assertEqual(1 + 1, 3)
-
+```
 테스트를 실행하자! manage.py 명령을 이용한다.
 ```shell
 $ python manage.py test
-
+```
 2!=3이 False라고 에러를 발생
 
 ###Django의 MVC, URL, 뷰 함수
@@ -85,6 +85,8 @@ $ python manage.py test
 따라서 우리가 테스트해야 할 것은 두가지다.
 # - URL의 사이트 루트("/")를 해석해서 특정 뷰 기능에 매칭시킬 수 있는가?
 # - 이 뷰 기능이 특정 HTML을 반환하게 해서 기능 테스트를 통과할 수 있는가?
+
+
 
 
 
