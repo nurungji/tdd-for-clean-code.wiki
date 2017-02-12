@@ -146,17 +146,119 @@ FAILED (errors=1)
 
 Process finished with exit code 1
 ```
+#urls.py
+- urls.py라는 파일을 이용해서 어떻게 URL을 뷰 함수에 맵필할지 정의
+- superlists/superlists폴더에 전체 사이트를 대상으로 하는 메인 urls.py가 존재
 
+superlists/urls.py
+```python
+from django.conf.urls import patterns, include, url
+from django.contrib import admin
 
+urlpatterns = patterns('',
+    # Examples:
+    # url(r'^$', 'superlists.views.home', name='home'),
+    # url(r'^blog/', include('blog.urls')),
 
+    url(r'^admin/', include(admin.site.urls)),
+)
+```
+- 다른 파일들과 마찬가지로 도움이 되는 주석과 사용 방법이 존재
+- url항목은 정규표현으로 시작
+- 어떤 URL을 해석해서 어떤 함수로 요청을 보낼지 정의
+- 대상 함수는 superlists.views.home처럼 마침표 조합의 형태
+- include를 이용해서 다른 urls.py 파일을 지정도 가능
 
+지금은 기본으로 관리 사이트를 위한 하나의 url항목이 존재하는데 사용하지 않으므로 주석처리
+superlists/urls.py
+```python
+from django.conf.urls import patterns, include, url
+from django.contrib import admin
 
+urlpatterns = patterns('',
+    # Examples:
+    # url(r'^$', 'superlists.views.home', name='home'),
+    # url(r'^blog/', include('blog.urls')),
 
+    # url(r'^admin/', include(admin.site.urls)),
+)
+```
 
+superlists/urls.py
+```python
+from django.conf.urls import patterns, include, url
+from django.contrib import admin
 
+urlpatterns = patterns('',
+    # Examples:
+    url(r'^$', 'superlists.views.home', name='home'),
+    # url(r'^blog/', include('blog.urls')),
 
+    # url(r'^admin/', include(admin.site.urls)),
+)
+```
+```
+D:\_Dev\venv-34\Scripts\python.exe D:/_Dev/tdd-for-clean-code-python/superlists/manage.py test
+Creating test database for alias 'default'...
+Destroying test database for alias 'default'...
+E
+======================================================================
+ERROR: test_root_url_resolves_to_home_page_view (lists.tests.HomePageTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\_Dev\venv-34\lib\site-packages\django\core\urlresolvers.py", line 97, in get_callable
+    mod = import_module(mod_name)
+  File "D:\_Dev\venv-34\lib\importlib\__init__.py", line 109, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 2254, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 2237, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 2224, in _find_and_load_unlocked
+ImportError: No module named 'superlists.views'
+[...생략...]
+django.core.exceptions.ViewDoesNotExist: Could not import superlists.views.home. Parent module superlists.views does not exist.
+```
+일단 404에러는 발생하지 않습니다.
+그러나 superlists.views.home이 찾지 못하는 에러 발생
+앞의 lists의 home_page객체를 가리키도록 변경
 
+superlists/urls.py
+```python
+from django.conf.urls import patterns, include, url
+from django.contrib import admin
 
+urlpatterns = patterns('',
+    # Examples:
+    url(r'^$', 'lists.views.home_page', name='home'),    
+)
+```
+##Go test again!
+Traceback
+```
+django.core.exceptions.ViewDoesNotExist: Could not import lists.views.home_page. View is not callable.
+```
+단위 테스트가 URL과 lists/view.py에 있는 home_page = None 사이의 링크를 만들었다.
+하지만 home_page가 아직 함수가 아니기 때문에 호출할 수 없다.
+None을 실제 함수로 변경
+##모든 코드 변경은 테스트에 의해 검증돼야 한다.
 
+lists/views.py
+```python
+from django.shortcuts import render
 
+# Create your views here.
+def home_page():
+    pass
+```
+
+##Test until die!!!
+```
+Creating test database for alias 'default'...
+Destroying test database for alias 'default'...
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+```
+###Yeeeesssss!!
 
