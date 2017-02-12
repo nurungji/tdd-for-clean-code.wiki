@@ -1,0 +1,97 @@
+### 첫 Django 애플리케이션과 첫 단위 테스트
+Django는 여러분의 코드를 앱 형태로 구조화하도록 도와줍니다.
+
+작업 목록 앱을 시작해볼까요.
+1) 먼저 virtualenv를 활성화합니다. 
+> cd ../Script/
+> . activate
+
+2)
+```shell
+$python manage.py startapp lists
+ 
+suprelists         < 여기서 실행합니다.
+       ㄴdb.sqlite3
+       ㄴfunctional_tests.py
+       ㄴlists
+            ㄴadmin.py
+            ㄴ__init__.py
+            ㄴmigrations
+                     ㄴ__init__.py
+            ㄴmodels.py            
+..........[생략]..........
+
+superlists/superlists와 같은 위치에 superlists/lists라는 폴더가 생성
+lists는 모델, 뷰 등의 템플릿을 가지고 있다.
+우리의 관심사인 test 템플릿도 존재
+
+###단위 테스트는 무엇이고, 기능 테스트와 어떤 차이가 있을까?
+#기능 테스트
+ - 사용자 관점에서 애플리케이션 외부를 테스트
+ - 상위 테스트
+ - 제대로 된 기능성을 갖춘 애플리케이션 구축
+#단위 테스트
+ - 프로그래머 관점에서 내부를 테스트
+ - 하위 테스트
+ - 깔끔하고 버그 없는 코드 작성
+(본 개발 과정에서는 양쪽 테스트 모두 적용)
+
+##테스트를 적용한 작업 순서
+#1. 기능 테스트를 작성해서 사용자 관점의 새로운 기능성을 정의
+#2. 기능 테스트 실패 후, 어떻게 코드를 작성해야 테스트를 통과할지 생각
+#3. 단위 테스트 실패 -> 단위 테스트 통과할 정도의 최소한의 코드만 작성
+(기능 테스트가 완전해질 때까지 과정 2~3을 반복)
+#4. 기능 테스트를 재실행하여 통과 여부 확인
+(4번 과정에서 새로운 단위 테스트를 작성해야 할 수 있음)
+
+###Django에서의 단위 테스트
+#홈페이지 뷰를 위한 단위 테스트 작성
+list/test.py
+```python
+from django.test import TestCase
+# Create your tests here.
+
+- Django는 특수한 TestCase 버전을 사용
+- unittest.TestCase의 확장 버전
+
+고의적인 실패 테스트를 만들어 보자!
+list/tests.py
+```python
+from django.test import TestCase
+
+class SmokeTest(TestCase):
+    
+    def test_bad_maths(self):
+        self.assertEqual(1 + 1, 3)
+
+테스트를 실행하자! manage.py 명령을 이용한다.
+```shell
+$ python manage.py test
+
+2!=3이 False라고 에러를 발생
+
+###Django의 MVC, URL, 뷰 함수
+- Django는 모델-뷰-컨트롤러(MVC) 패턴을 따른다.
+- 뷰는 컨트롤러와 비슷한 역할을 수행
+- 뷰는 보이는 부분을 담당하는 템플릿이라는 개념으로 사용
+
+# Django의 주요 역할은 사용자가 특정 URL을 요청했을 때 어떤 처리를 할지 결정 
+
+##Django의 처리 흐름
+#1. 특정 URL에 대한 HTTP "요청"을 받는다.
+#2. Django는 특정 규칙을 이용해서 해당 요청에 어떤 뷰함수를 실행할지 결정한다.
+#3. 이 뷰 기능이 요청을 처리해서 HTTP "응답"으로 반환한다.
+
+따라서 우리가 테스트해야 할 것은 두가지다.
+# - URL의 사이트 루트("/")를 해석해서 특정 뷰 기능에 매칭시킬 수 있는가?
+# - 이 뷰 기능이 특정 HTML을 반환하게 해서 기능 테스트를 통과할 수 있는가?
+
+
+
+
+
+
+
+
+
+
