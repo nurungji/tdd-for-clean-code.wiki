@@ -86,6 +86,69 @@ $ python manage.py test
 - URL의 사이트 루트("/")를 해석해서 특정 뷰 기능에 매칭시킬 수 있는가?
 - 이 뷰 기능이 특정 HTML을 반환하게 해서 기능 테스트를 통과할 수 있는가?
 
+테스트 코드부터 수정해봅니다.
+lists/tests.py 
+```python
+from django.core.urlresolvers import resolve
+from django.test import TestCase
+from lists.views import home_page #1
+
+class HomePageTest(TestCase):
+    def test_root_url_resolves_to_home_page_view(self):
+        found = resolve('/') #2
+        self.assertEqual(found.func, home_page)
+```
+[2,3] resolve는 django가 내부적으로 사용하는 함수로, URL을 해석해서 일치하는 뷰 함수를 찾는다.
+여기서는 "/"(사이트 루트)가 호출될 때 resolve를 실행해서 home_page라는 함수를 호출한다.
+[1] home_page는 어떤 함수일까? 
+    * 곧 작성하게 될 뷰 함수
+    * HTML을 반환
+    * lists/views.py에 저장
+
+위에서 작성한 테스트 실행
+```shell
+$ python manage.py test
+```
+ImportError: cannot import name 'home_page'
+이제 실패한 기능 테스트와 단위 테스트를 이용하여 코드 작성해봅시다.
+
+#마침내 실질적인 애플리케이션 코드를 작성한다.
+- 아직은 배우는 단계이므로 한 번에 한 줄의 코드만 수정
+- 실패 테스트를 해결하기 위한 최소한의 수정
+
+lists/views.py
+```python
+from django.shortcuts import render
+
+# Create your views here.
+home_page = None
+```
+##Go test!!
+```
+Destroying test database for alias 'default'...
+E
+======================================================================
+ERROR: test_root_url_resolves_to_home_page_view (lists.tests.HomePageTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\_Dev\tdd-for-clean-code-python\superlists\lists\tests.py", line 7, in test_root_url_resolves_to_home_page_view
+    found = resolve('/') #2
+  File "D:\_Dev\venv-34\lib\site-packages\django\core\urlresolvers.py", line 489, in resolve
+    return get_resolver(urlconf).resolve(path)
+  File "D:\_Dev\venv-34\lib\site-packages\django\core\urlresolvers.py", line 353, in resolve
+    raise Resolver404({'tried': tried, 'path': new_path})
+django.core.urlresolvers.Resolver404: {'tried': [[<RegexURLResolver <RegexURLPattern list> (admin:admin) ^admin/>]], 'path': ''}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+FAILED (errors=1)
+
+Process finished with exit code 1
+```
+
+
+
 
 
 
