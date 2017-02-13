@@ -261,4 +261,126 @@ Ran 1 test in 0.005s
 OK
 ```
 ###Yeeeesssss!!
+#뷰를 위한 단위 테스트
+뷰를 위한 테스트 작성 -> 단순한 빈 함수X, HTML 형식의 실제 응답을 반환하는 함수를 작성
+lists/tests.py
+```python
+from django.core.urlresolvers import resolve
+from django.test import TestCase
+from django.http import HttpRequest
+
+from lists.views import home_page
+
+class HomePageTest(TestCase):
+
+    def test_root_url_resolves_to_home_page_view(self):
+        found = resolve('/')
+        self.assertEqual(found.func, home_page)
+
+    def test_home_page_returns_correct_html(self):
+        request = HttpRequest() #1
+        response = home_page(request) #2
+        self.assertTrue(response.content.startswith(b'<html>')) #3
+        self.assertIn(b'<title>To-Do lists</title>', response.content) #4
+        self.assertTrue(response.content.endswith(b'</html>')) #5
+```
+[1] HttpRequest객체를 생성 -> 사용자가 어떤 요청을 브라우저에 보내는지 확인
+[2] home_page뷰에 전달해서 응답을 취득
+   객체는 HttpResponse라는 클래스의 인스턴스
+[3, 5]
+[4]
+
+##단위 테스트는 기능 테스트에 의해 파생되며 더 실제 코드에 가깝다. 
+##Go test!!
+```
+TypeError: home_page() takes 0 positional arguments but 1 was given
+```
+
+##단위 테스트-코드 주기
+1. 터미널에서 단위 테스트를 실행해서 어떻게 실패하는지 확인한다.
+2. 편집기상에서 현재 실패 테스트를 수정하기 위한 최소한의 코드를 변경한다.
+**[반복]**
+
+- 코드 품질을 높이고 싶다면 코드 변경을 최소화
+- 최소환한 코드는 하나하나 테스트에 의해 검증 필수
+- 고된 작업이라 생각될 수 있지만 한번 익숙해지기 시작하면 속도는 빨라진다.
+- 아무리 자신 있는 부분이라도 작은 단위로 나누어 코드를 변경하자!!!
+
+## Let's do it!!:+1: 
+###최소한의 코드 변경
+lists/views.py
+```python
+def home_page(request):
+    pass
+```
+###테스트
+```
+self.assertTrue(response.content.startwith(b'<html>'))
+AttributeError: 'NoneType' object has no attribute 'content'
+```
+###코드: 가정한 대로 django.http.httpResponse를 사용한다.
+lists/views.py
+```python
+from django.http import HttpResponse
+
+# Create your views here.
+def home_page(request):
+    return HttpResponse()
+```
+### 다시 테스트
+```
+self.assertTrue(response.content.startswith(b'<html>'))
+AssertionError: b'<title>To-Do lists</title>' not found in b'<html>'
+```
+### 다시 코드
+lists/views.py
+```python
+def home_page(request):
+    return HttpResponse('<html><title>To-Do lists</title>')
+```
+### 테스트
+```
+AssertionError: b'<title>To-Do lists</title>' not found in b'<html>'
+```
+### 코드
+lists/views.py
+```python
+def home_page(request):
+    return HttpResponse('<html><title>To-Do lists</title></html>')
+```
+### 테스트: 거의 다 왔다
+```
+self.assertTrue(response.content.endswith(b'</html>'))
+AssertionError: False is not true
+```
+### 드디어 마지막!
+lists/views.py
+```python
+def home_page(request):
+    return HttpResponse('<html><title>To-Do lists</title></html>')
+```
+### 확실한가?
+```shell
+$ python manage.py test
+```
+```
+```
+
+##이젠 기능테스트를 해봅시다!!
+```
+$ python functional_tests.py
+```
+```
+```
+여기서 실패는 작업 완료 메시지를 출력하기 위해 심어둔 AssertionError때문이다.
+#그렇습니다. 성공입니다!!!
+##드디어 우리의 웹페이지가 만들어졌습니다.
+
+#CH3 정리
+- Django 앱 실행
+- Django 단위 테스트 실행자
+- 기능 테스트와 단위 테스트의 차이
+- Django URL 해석 및 urls.py
+- Django 뷰 함수 및 요청, 응답 객체
+- 기본 HTML 반환
 
