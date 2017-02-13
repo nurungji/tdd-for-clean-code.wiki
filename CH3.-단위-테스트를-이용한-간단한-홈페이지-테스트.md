@@ -10,6 +10,7 @@ Django는 여러분의 코드를 앱 형태로 구조화하도록 도와줍니�
 ```shell
 $python manage.py startapp lists
 ``` 
+```
 suprelists         < 여기서 실행합니다.
        └ db.sqlite3
        └ functional_tests.py
@@ -20,7 +21,7 @@ suprelists         < 여기서 실행합니다.
                    └ __init__.py
           └ models.py            
 ..........[생략]..........
-
+```
 superlists/superlists와 같은 위치에 superlists/lists라는 폴더가 생성
 lists는 모델, 뷰 등의 템플릿을 가지고 있다.
 우리의 관심사인 test 템플릿도 존재
