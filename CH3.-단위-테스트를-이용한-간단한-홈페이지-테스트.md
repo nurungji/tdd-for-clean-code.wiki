@@ -11,14 +11,14 @@ Django는 여러분의 코드를 앱 형태로 구조화하도록 도와줍니�
 $python manage.py startapp lists
 ``` 
 suprelists         < 여기서 실행합니다.
-       ㄴdb.sqlite3
-       ㄴfunctional_tests.py
-       ㄴlists
-            ㄴadmin.py
-            ㄴ__init__.py
-            ㄴmigrations
-                     ㄴ__init__.py
-            ㄴmodels.py            
+       └ db.sqlite3
+       └ functional_tests.py
+       └ lists
+          └ admin.py
+          └ __init__.py
+          └ migrations
+                   └ __init__.py
+          └ models.py            
 ..........[생략]..........
 
 superlists/superlists와 같은 위치에 superlists/lists라는 폴더가 생성
