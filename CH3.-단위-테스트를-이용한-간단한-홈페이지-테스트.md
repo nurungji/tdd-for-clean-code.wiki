@@ -364,6 +364,13 @@ def home_page(request):
 $ python manage.py test
 ```
 ```
+Creating test database for alias 'default'...
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+OK
+Destroying test database for alias 'default'...
 ```
 
 ##이젠 기능테스트를 해봅시다!!
@@ -371,6 +378,19 @@ $ python manage.py test
 $ python functional_tests.py
 ```
 ```
+F
+======================================================================
+FAIL: test_can_start_a_list_and_retrieve_it_later (__main__.NewVisitorTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:/_Dev/tdd-for-clean-code-python/superlists/funtional_tests.py", line 22, in test_can_start_a_list_and_retrieve_it_later
+    self.fail('Finish the test!')
+AssertionError: Finish the test!
+
+----------------------------------------------------------------------
+Ran 1 test in 5.890s
+
+FAILED (failures=1)
 ```
 여기서 실패는 작업 완료 메시지를 출력하기 위해 심어둔 AssertionError때문이다.
 #그렇습니다. 성공입니다!!!
@@ -383,4 +403,3 @@ $ python functional_tests.py
 - Django URL 해석 및 urls.py
 - Django 뷰 함수 및 요청, 응답 객체
 - 기본 HTML 반환
-
